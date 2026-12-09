@@ -1,0 +1,463 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.02in,vmargin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype,tikz}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\odd}{\mathcal O}
+\newcommand{\even}{\mathcal E}
+\newcommand{\N}{N}
+\newcommand{\ept}{\epsilon}
+\newcommand{\set}{\mathrm{SET}}
+\raggedbottom
+\setlength{\emergencystretch}{1.3em}
+\clubpenalty=8000 \widowpenalty=8000
+\hypersetup{pdftitle={Path decompositions at maximum degree six: local reductions and their limits},pdfauthor={Qian Peng and Peiwei Wu}}
+\title{Path decompositions at maximum degree six:\\ local reductions and their limits}
+\author{Qian Peng\thanks{Corresponding author. \texttt{qianpeng@student.unimelb.edu.au}.
+ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.}
+\and Peiwei Wu\thanks{ORCID \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.}}
+\date{December 9, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Both Gallai's path decomposition conjecture and its strong form remain open for unrestricted graphs of maximum degree six. We prove the four-path bound at order nine and exclude small dense sides at adjacent separating vertices in a minimum counterexample. The exclusion allows one to apply two-vertex reductions even when the smaller graph is disconnected. Every minimum-order counterexample to the strong bound at this degree cap contains a triangle. With the number of edges minimized at that order, some triangle meets an even vertex with at least three even neighbors. A triangle-free counterexample at the minimum order for the ceiling bound would have at least 24 vertices. We give path partitions for a bipartite family of degrees five and six and exhibit an eleven-vertex graph in which overlapping five-cliques in the even subgraph obstruct the local tests.
+\end{abstract}
+
+\section{Two bounds and the role of a separator}
+All graphs are finite and simple. The path number $p(G)$ is the least number of nonempty vertex-simple paths that partition $E(G)$. An isolated vertex costs zero. Write $n=|V(G)|$. Gallai's conjecture asks whether $p(G)\le\cl{n/2}$ for every connected graph. The stronger question of Bonamy and Perrett asks for $p(G)\le\fl{n/2}$ except for \emph{odd semi-cliques} \cite{BP}. Such a graph has $2k+1$ vertices, $k\ge1$, and at most $k-1$ edges missing from the complete graph. Its edge count exceeds the $2k^2$ edges available in $k$ paths. Throughout we assume $\Delta(G)\le6$. The exceptional graphs are $K_3,K_5,K_5-e,K_7,K_7-e$ and both forms of $K_7-2e$. Indeed at least three vertices of an odd semi-clique have full degree $2k$. Each of the seven graphs attains its ceiling.
+
+Bonamy and Perrett proved the ceiling through maximum degree five \cite{BP}. Chu, Fan and Liu proved the floor, with exceptions $K_3,K_5,K_5-e$, when the vertices of degree six are independent \cite{CFL}. Their hypothesis identifies the first edge to investigate: an edge joining two vertices of degree six. Deleting its ends saves one path in either target. Each root, however, can have five other neighbors. If the roots have common neighbors, those vertices lose two incidences and parity alone supplies no endpoint. If deleting the roots disconnects the graph, a successful local replacement still has to fit the sum of the component budgets.
+
+Let $F=G[\even]$, where $\even$ is the set of vertices of even degree in $G$, and let $\odd=V(G)\setminus\even$. The parity in this definition always refers to the ambient graph. Fan proved the floor when $F$ is an $\alpha$-graph \cite{Fan}. Botler and Sambinelli proved it, apart from a single-even-triangle exception, when $F$ is a subgraph of a graph with subcubic blocks in which each component is subcubic or has at most one triangle-containing block \cite{BS}. A single-even-triangle (SET) graph has $F=K_3$ and every odd vertex has at least two neighbors in that triangle. There are at most twelve exterior incidences at the triangle, so $n\le9$ under our cap. A high degree at a cut vertex of $F$ need not violate the block hypothesis. A degree of four within one block does.
+
+Under planar and $K_5$-minor-free hypotheses the floor is known apart from $K_3$ and $K_5-e$ \cite{BBB,Z5}. Those structural hypotheses supply configurations which the degree cap alone does not force. For example, the common neighbors of two adjacent sixes need not contain an independent triple for a shortcut construction.
+
+Our induction is in the full class of connected graphs of maximum degree at most six. A \emph{minimum} is a counterexample of least order to the specified bound, with the semi-cliques excluded for the strong bound. An \emph{edge-minimum} also has the fewest edges at that order. The following statements describe the different uses of the two minima.
+\begin{theorem}\label{th:main}
+A strong minimum has odd order at least eleven and contains a triangle. In a strong edge-minimum, every $x\in\even$ with $d_F(x)=3$ lies on a triangle and has at least two neighbors of $F$-degree at least four. Either a triangle meets a vertex of $F$-degree at least four, or a triangle meets a vertex of degree six and $F$-degree three.
+\end{theorem}
+\begin{theorem}\label{th:ceiling}
+A ceiling minimum has even order at least twelve. If a triangle-free graph realizes the globally least order of a ceiling failure, that order is at least 24.
+\end{theorem}
+The order-nine calculation and the path certificates used to exclude dense sides are finite parts of the proofs. Section~\ref{sec:triangles} gives the triangle arguments. Section~\ref{sec:examples} illustrates what survives them. In particular, the conclusions about a minimum do not give induction within the triangle-free or Eulerian class: a shortcut or a vertex deletion can leave that class.
+
+\section{Endpoint operations and small orders}
+For a decomposition $\mathcal D$, write $\ept(x)$ for its number of ends at $x$. It has the parity of $d(x)$, and $(d(x)+\ept(x))/2$ paths visit $x$. We use the following forms of the published exchanges.
+\begin{itemize}
+\item To restore $ab$ towards $a$ in a current graph $H$, it suffices that $\ept(b)$ exceed the number of neighbors of $a$ having no ends. The path count is preserved and one end moves from $b$ to $a$. If $h>0$ missing spokes at $a$ are offered and every current or offered neighbor has an end, at least $\cl{h/2}$ spokes can be restored, including any one prescribed spoke. Each chosen tip transfers one end to $a$ \cite[Lemmas 3.4 and 3.6]{Fan}.
+\item A path and an edge-disjoint cycle meeting in one to five vertices partition into two paths, except for $K_5-e$ with possibly empty pendant paths at the ends of the missing edge \cite[Lemma 2.1]{CFL}. At five contacts in the exception the cycle consists of the five core vertices and the path visits them consecutively. A path on at most four vertices and $q$ edge-disjoint cycles meeting it give $q+1$ paths if the path has at most $6-q$ vertices \cite[Lemma 2.2]{CW}. A single vertex may serve as the path when the cycles have a common vertex.
+\end{itemize}
+\begin{lemma}\label{lem:star}
+If all but at most two neighbors of $v$ supply ends in a decomposition of $G-v$, that decomposition lifts at cost at most one. In particular this holds when $v$ has at most two odd neighbors in $G$.
+\end{lemma}
+\begin{proof}
+Assign a spoke at each available tip to a path ending there. Assignments to both ends of one path close a simple cycle through $v$. Unassigned spokes make a path on at most three vertices, possibly just $v$. It meets all the closed cycles, at most three. The short-path exchange gives at most one more path than the initial count. An even neighbor of $v$ is odd in $G-v$.
+\end{proof}
+
+\begin{proposition}\label{prop:nine}
+Every connected graph of order nine and maximum degree at most six has path number at most four.
+\end{proposition}
+\begin{proof}
+Apply \cite{CFL} if the sixes are independent. Otherwise fix adjacent sixes $u,v$. Up to relabeling, their deletion is one of the 1,044 seven-vertex graphs in the graph atlas \cite{Atlas}, including its disconnected graphs. Each root receives five neighbors from those seven vertices. There are $\binom75=21$ choices, so there are $1044\binom{22}{2}=241\,164$ constructions with an unordered pair of attachment sets. Precisely $149\,455$ obey the cap and $145\,683$ of these are connected. For every connected construction the verifier returns at most four simple paths and removes every edge exactly once along them. These counts are of rooted constructions and may repeat an isomorphism type. Section~\ref{sec:finite} describes the search.
+\end{proof}
+
+Through order seven the atlas gives 996 connected graphs including the singleton. The verifier checks both rounding bounds and detects precisely the seven density exceptions to the floor. At order eight the ceiling equals the floor. Botler, Cano and Sambinelli verified the ceiling for all connected graphs through order eleven \cite[Theorem 1.2]{BCS}. As a separate check of the SET case at order nine, each odd vertex misses precisely one triangle vertex and each triangle vertex is missed twice. On the six odd vertices the allowed internal degrees are one and three. Permuting the three missed-vertex classes and interchanging the two vertices in each gives 38 orbits of 730 labeled graphs. Allowing internal degree five as well gives 56 orbits of 1,024 labelings in this fixed attachment pattern. The extra orbits have maximum degree seven.
+
+\paragraph{Cut vertices and parity.}
+Suppose connected sides of orders $a,b$ meet only at $z$, so $a+b=n+1$. Adding a leaf at $z$ on either side stays within the cap. When both sides have at least three vertices, both leaf extensions are smaller. If their decompositions are trimmed, either a whole path disappears or one can join the two resulting ends at $z$. This saves one path in total.
+
+For an odd ceiling minimum, sides of even order already fit the ceiling. For two odd sides apply the leaf construction; its cost is $(a+1)/2+(b+1)/2-1=(n+1)/2$. Thus an odd ceiling minimum would be 2-connected. Either $\Delta(F)\le3$ and \cite{BS} applies, or an even vertex with at least four even neighbors has at most two odd neighbors. Its deletion is connected, and Lemma~\ref{lem:star} adds one to the smaller even-order budget. This excludes odd order.
+
+For an even strong minimum of order at least ten, a leaf can be deleted and its edge added as a path: the remaining odd order is at least nine and nonexceptional. A cut with both sides of order at least three is handled by the two leaf extensions. They are nonexceptional and their floor bounds sum to $n/2+1$. In the 2-connected case the same high-degree test in $F$ applies; deleting one vertex now uses the nonexceptional odd floor. Together with the small orders this proves the parity and order assertions of Theorems~\ref{th:main} and~\ref{th:ceiling}.
+
+At the surviving parities it is important to specify which cuts the argument excludes. In a strong minimum there is no separation at one vertex with both sides of order at least three. If both sides are nonexceptional their floors suffice except when both are even, when the two leaf extensions save one. An exceptional side of order $2j+1$ can replace a path touching $z$ on the other side at net cost $j$. If its degree at $z$ is five, the other side has just one incidence there, and parity supplies an end. For degree at most four the five possible rooted types are $K_3,K_5,K_5-e$ rooted at a vertex of degree three or four, and $K_7-2e$ rooted at the common end of the missing edges. In each case the verifier gives $j+1$ paths with two distinct paths ending at $z$, by attaching two temporary leaves there and trimming them. Split the outside path at $z$ and append its arms to distinct ends. If both sides are exceptional, the verifier checks the six degree-compatible rooted gluings directly.
+
+In either minimum \emph{every even vertex is a non-cut vertex}. For the strong minimum any remaining cut isolates a leaf; if the neighbor of a leaf is even, it is odd after the leaf is removed and the leaf edge extends an endpoint. The same extension works at the even ceiling order. For any other even cut vertex in a ceiling minimum, take sides of orders $a$ odd and $b$ even, both at least three. The two local degrees at the cut have the same parity. If both are odd, join endpoint paths to save one from the summed ceilings. If both are even, add a leaf to the odd side. Trimming its decomposition either saves one or leaves two ends at the cut: one already present by odd degree and one from trimming. Append the arms of a path on the even side to these ends. This also saves one. In particular an Eulerian minimum would be 2-connected. This argument does not give 2-connectivity at an arbitrary odd cut vertex; in the strong case a pendant edge at an odd vertex is the remaining possibility.
+
+An edge incident with an even vertex cannot be a bridge, since such an endpoint would be a cut vertex. Thus an edge-minimum has no vertex with \emph{exactly one} even neighbor: delete the edge to that neighbor, then apply Fan's one-edge lemma towards the original vertex. Its remaining neighbors are all odd and the deleted neighbor now has an end. In the triangle-free class the same tie-break works among triangle-free counterexamples at the globally least order. Zero even neighbors is a different case.
+
+\section{Deleting two roots}
+For an edge $uv$, put $H=G-\{u,v\}$. Its \emph{codegree} is $c=|N(u)\cap N(v)|$. A private tip at $x\in\{u,v\}$ sees just that root. Let $s_x,h_x$ count its odd and even private tips in $G$. A shortcut in $H$ is always a nonedge. Expanding a shortcut through a fresh root preserves simplicity; shortcuts assigned different roots can even occur on the same old path.
+
+\subsection{Disjoint neighborhoods}
+It is helpful to distinguish two ways to dispose of spokes. An available end can be extended to a fresh root, at the risk of closing a cycle if both ends of a path are used. A shortcut instead allows one to put the root on an old path before applying Fan's star lemma.
+\begin{lemma}\label{lem:zero}
+Suppose $c=0$. Choose independently at each root $x$ either
+\begin{enumerate}
+\item no shortcut, with $s_x\le1$, or
+\item a shortcut between two nonadjacent odd private tips, with
+$s_x-2+\fl{h_x/2}\le1$.
+\end{enumerate}
+For the resulting augmentation $J$ of $H$, one has $p(G)\le p(J)+1$.
+\end{lemma}
+\begin{proof}
+At a shortcut root expand the marker. Its two current neighbors are odd, as are all even private tips while their spokes are absent. Applying Fan at the root leaves at most one private spoke. If both roots use shortcuts the remaining edges are $uv$ with at most one edge appended at each end. With one shortcut root, reserve one private spoke at the fresh root if possible, preferring its odd tip. Assign the rest to ends. At most two cycles close there and all meet the remaining connector of at most four vertices. The short-path exchange finishes.
+
+It remains to handle two fresh roots. Reserve one spoke $ua,vb$ whenever available, preferring an odd tip, and extend endpoints along all other spokes. An old path becomes a path or a simple cycle through just one root. With at most two closed cycles, or with a missing arm, apply the short-path exchange to the connector. There can be at most two cycles at either root.
+
+The following operation shortens the list of cycles. For a cycle $C$ at $r$ and a free arm $rd$, if $d\notin C$, exchange $rd$ for a cycle spoke $rx$, emitting the path $(C-rx)+rd$. If $d\in C$, release a cycle edge $dx$, emit $C-dx$ and keep $rdx$. With three cycles, process the unique cycle on one side, say at $u$, avoiding $b$ when choosing a neighbor of $a$. The arm then begins with a private $u$-neighbor and has at most one further vertex. If a $v$-cycle misses $b$, one of its ports avoids this arm. If both contain $b$, the four choices of a cycle neighbor of $b$ are distinct, so one avoids the arm. Process that cycle. The last cycle misses the internal vertex $u$ of the resulting connector on at most six vertices. There are at most five contacts, with no consecutive run of five in the five-contact case. The path--cycle exchange applies.
+
+With four cycles, a cycle missing its own reserved tip can be processed by the single-edge swap, reducing to the three-cycle argument. Otherwise the two cycles on each side contain their own tip and miss the other: four old edges are already used at either tip and its old degree is at most five. Release $ax$ from a first $u$-cycle, keeping $uax$. Write $C$ for the second $u$-cycle. Of the four distinct choices of a neighbor $y$ of $b$ on the $v$-cycles exclude $x$ and, if $x\in C$ is consecutive to $u$, the other neighbor of $x$ on $C$. Release $by$ from its cycle. If $x\notin C$, release an edge $aw$ of $C$ with $w\ne y$, emit $(C-aw)+ax$, and keep $uaw$. If $x\in C$, release $xw$ with $w\notin\{u,y\}$ and keep $uaxw$. This choice exists by the exclusion on $y$, and $w\ne a$ since $ax$ was already used. The connector ends with $vby$ and has at most seven vertices. The last cycle misses the consecutive internal vertices $a,u$; neither remaining run can have five contacts. The exchange finishes at cost one. Every release emits one path per cycle processed.
+\end{proof}
+
+\subsection{One and two common tips with available private ends}
+\begin{lemma}\label{lem:even}
+Let $u,v$ be adjacent even vertices with codegree one or two in a connected graph of order at least four. If every private tip supplies an end in a decomposition of $H$, it lifts at cost one. For codegree one the root degrees can be arbitrary provided a private spoke is assigned or an old path touches the common vertex.
+\end{lemma}
+\begin{proof}
+Reserve $utv$ at one common neighbor $t$. Assign all private spokes. If there is another common neighbor $z$ with at least two ends, assign distinct ends there to the two roots; otherwise reserve $uzv$ as well. These assignments produce paths or cycles, each closed cycle containing only its own root. A reserved $z$ is on at most two old pieces since $d_H(z)\le4$ and $\ept(z)\le1$ has that same parity.
+
+First suppose only $utv$ and $uv$ are left. With no closed cycle the remaining triangle meets a path, so costs one. With one to three cycles, open a cycle at its root by releasing a spoke, append $uv$ to the opened path, and add the released spoke to $utv$. The resulting four-vertex connector meets at most two remaining cycles. With four cycles there are two on each side. Open first at $u$, choosing the cycle using the common port if there is one, and releasing a private spoke $ux$. Append $uv$ at $u$. Process the other $u$-cycle with arm $ux$ as in Lemma~\ref{lem:zero}, avoiding $t$ in the longer arm. Its ports are private. Release a spoke $vy$ from one $v$-cycle avoiding that arm: neither port equals $t$ or the first private vertex, so at most one is forbidden. The connector has at most six vertices, and the last cycle misses the internal vertex $u$. This gives the asserted exchange.
+
+Suppose $uzv$ is also reserved. For two sixes exactly three private spokes at each root were assigned. If some side closed no cycle, its three spokes belong to different open pieces. Spend $uzv$ on one missing $z$, and $uv$ on another. An open piece with one root end extends; one with both root ends closes to a cycle. At most three cycles now meet $utv$. Otherwise there is one cycle on each side and at least one open piece. Among the at least three pieces choose one missing $z$ for $uzv$. If it is a cycle, open it by releasing a spoke and appending the two-edge connector, then spend $uv$ on an open piece. If it is open, spend $uv$ on another open piece if possible, otherwise open a cycle for it. Two different open pieces in this case have just one root end each. Thus a released spoke leaves at most two cycles on a four-vertex connector, or there are at most three on $utv$.
+
+For two fours there is one private spoke per side. If they extend different paths, append $uv$ to one, then exchange it with the square $uzvtu$. If the same path received both, close it with $uv$. The two cycles have between two and four contacts, so give two paths \cite[Lemma 2.6]{Z3}.
+
+Finally let $u$ be a four and $v$ a six, with one and three assigned spokes. If the latter lie on distinct pieces, spend $uzv$ and $uv$ on two of them as above. Otherwise a cycle $C$ closes at $v$. If the two remaining incidences are on separate open paths, one of the three pieces misses $z$; use $uzv$ there and spend $uv$ on another open piece. If there is just one open $u,v$-path $R$ and it misses $z$ or $t$, close $R$ through that tip, release a spoke from $C$, and append $vu$ to the opened $C$. The released spoke and the other connector meet the closed $R$. In the remaining case name the contacts in order $u,z,t,v$ on $R$. Let $x$ follow $u$ and $y$ follow $t$. Both outer sections have an internal vertex because the root ports are private. Use the path $xuzvty$. Its complement in $R$ and the five reserved edges runs from $x$ forward along $R$ to $t$, across $tu,uv$, and backwards along $R$ from $v$ to $y$. These three sections have disjoint interiors. Exchange the first path with $C$, which meets it at $v$ and misses its internal vertex $u$. This replaces two old pieces by three.
+\end{proof}
+
+\paragraph{Even regions.}
+In a minimum, every vertex lies within distance four of an odd vertex, and both parities occur. Here are the details, including the small order at which a layer count is tight. In a 2-connected block $B$, if $r,y$ are adjacent and separate $B$ on deletion, some component $A$ of $B-\{r,y\}$ contains at most two of the at most five remaining neighbors of $r$. In $B-r$ choose an end block in the branch on the $A$ side of $y$. Its interior has a neighbor $w$ of $r$, since its attachment would otherwise cut $B$. The pair $r,w$ is nonseparating in $B$ and has at most two common neighbors, contained in $\{y\}\cup(A\cap N(r))\setminus\{w\}$.
+
+For an even ball of radius two about $r$, all neighbors of $r$ are non-cut vertices, as is $r$. Thus they belong to its unique block, and a nonseparating pair $r,w$ in this block also has connected deletion in $G$. At order at least eleven that deletion is nonexceptional. A low-codegree edge at $r$ would reduce by Lemmas~\ref{lem:zero} and~\ref{lem:even}, using the preceding end-block argument if its ends separate. At codegree one there is a private spoke unless both roots have degree two, in which case their common neighbor is a cut vertex of even degree in the even ball. Hence all edges at $r$ have codegree at least three.
+
+If $x$ is at distance at least five from $\odd$, this applies at every vertex within two steps of $x$. Write $S_i$ for its distance layers. A vertex of $S_1$ has at least three neighbors in $S_1$ and at most two in $S_2$. At $yz$ from $S_1$ to $S_2$, at most one common neighbor is in $S_2$, so $z$ has at least three neighbors in $S_1$, including $y$. An edge from $z$ to $S_3$ can have at most two common neighbors. Consequently $S_3$ is empty and $3|S_2|\le2|S_1|$. If there is an odd vertex, this already contradicts the distance assumption.
+
+If all vertices are even, the same argument at every $x$ gives $n\le1+d(x)+\fl{2d(x)/3}\le11$. At eleven every degree must be six. In the 4-regular complement each nonadjacent pair has at least two common neighbors, by the codegree-three bound in $G$. The twelve nonreturning two-step walks from a vertex $x$ must reach each of its six nonneighbors twice, leaving none for a neighbor. The complement is triangle-free. The six nonneighbors correspond bijectively to the six pairs in $N(x)$: each such pair already has $x$ as a common neighbor, so occurs only once more. Each nonneighbor needs two neighbors among the other five, but only its complementary pair is disjoint and hence eligible. This is impossible. The all-odd case satisfies the floor by Lov\'asz \cite{Lovasz}. In particular a minimum cannot be 6-regular.
+
+\section{Dense pieces and component budgets}\label{sec:dense}
+The most expensive components are small. The obstacle to a floor induction is a graph on three, five or seven vertices having just enough edges to require an extra path. A local proof must control its incidences to the deleted vertices as well as its internal edges.
+
+\begin{lemma}\label{lem:clusters}
+Neither minimum contains a six-clique or a seven-vertex set spanning at least nineteen edges.
+\end{lemma}
+\begin{proof}
+First take a seven-vertex cluster $D=K_7-M$, $|M|\le2$. A full clique has no outside incidence. Otherwise label its vertices from zero. In each row below the indicated paths have distinct reserved initial occurrences, one for every possible external incidence, counted with multiplicity at the common tip of two missing edges.
+\[
+\begin{array}{ccl}
+M&\text{reserved starts}&\text{paths}\\ \midrule
+01&0,1&0213456,\ 1403526,\ 0516324,\ 064\\
+01,23&0,1,2,3&0213456,\ 1403526,\ 246051,\ 361\\
+01,02&0,1,0,2&0312456,\ 1405236,\ 061534,\ 264
+\end{array}
+\]
+Extend each required start across its edge. For each of the $r$ components $B_i$ outside, one of the extended paths represents a leaf edge at its outside end. Expanding that edge restores the path. If $b_i=|B_i|$, the cost is $4-r+\sum_i p(B_i+\text{leaf})$. Ceiling induction gives $4+\sum_i\fl{b_i/2}\le\cl{n/2}$. Strong induction gives $4-r+\sum_i\cl{b_i/2}\le\fl{n/2}$, since $r\ge1$ and leaf extensions are nonexceptional. This also deals with an exceptional contraction in the variant below.
+
+In a six-clique $Q$ each vertex has at most one exterior spoke. No outside label occurs more than three times by the seven-vertex exclusion. Give unused ends distinct dummy labels. Pair opposite positions in a cyclic list of six in which equal labels are consecutive. Different labels are paired. The translates by $0,1,2$ modulo six of $0,5,1,4,2,3$ partition $K_6$ into Hamilton paths; relabel their ends to realize the prescribed pairs. Extend them by all available spokes. If $G-Q$ is connected, this costs three and suffices except for a strong exceptional remainder $K_{2j+1}-M$. There extend one outside end by $j-|M|$ edges within the remainder, avoiding the other end of that same path. Minimum degree $2j-|M|$ makes the greedy extension possible. The remaining graph misses exactly $j$ edges and is connected (a cut of the clique costs at least $2j$). It has its floor.
+
+If there are $r=2$ or $3$ outside components, choose a pair of spokes into different components, using one occurrence of every label of multiplicity three. Two such labels necessarily lie in different components. The four remaining ends can still be paired. Represent the selected path by a bridge joining its exterior ends. This saves one of the three paths and leaves at most two components, one with a bridge. Their ceiling sum plus two is at most the target ceiling; their floor sum plus at most one exceptional allowance and two fits the target floor.
+
+For $4\le r\le6$ pair the real spokes by their component labels. Of the $m$ real spokes, no component receives more than $m-r+1\le m/2$. Include a dummy if $m$ is odd and use the opposite-position pairing; pair the other dummies together. Each Hamilton path now enters any given exterior component at most once.
+
+For each component $B_i$ touched by just one spoke, add a leaf at its unique tip and trim as above. The clique endpoint and its spoke can be extended into one path ending there, or its marker path vanishes and pays for that spoke. Choose the above pairing so that no Hamilton path has both ends entering the same component. Extensions from two singleton-spoke components on the same Hamilton path then lie in disjoint components. This gives
+\[
+ p(G)\le 3+\sum_{i\text{ single}}\bigl(p(B_i+\text{leaf})-1\bigr)
+                +\sum_{i\text{ other}}p(B_i).
+\]
+Each singleton-spoke component contributes at most $\fl{b_i/2}$ under either induction and at most $\fl{(b_i-1)/2}$ under strong induction. There are at most two other components. If at most one is present, summing already fits the ceiling and the strong floor (when the other is odd and exceptional, its excess is offset by the parity sum or a single even-order leaf saving). If two are present, $r=4$ and their multiplicities must be $2,2,1,1$. Pair a spoke from each double as one bridge and pair the remaining two with the two singleton spokes. The merged component is nonexceptional; the two singletons use the preceding leaf budgets and only two Hamilton paths are charged. This fits both targets.
+\end{proof}
+
+\paragraph{Contracting the seven-vertex cluster.}
+There is also a decomposition-preserving contraction when the boundary uses at least two different inside and two different outside vertices. Contract $D$ to $w$, keeping one edge per outside label. The degree at $w$ is at most four and the order falls by six. A path decomposition pairs some incidences at $w$ and leaves the others single. Route each pair through $D$ and each singleton into $D$, then cover all remaining local edges with three paths. This gives $p(G)\le p(G/D)+3$. A maximal pairing suffices, since a route between labels can be cut at an interior vertex to supply two singletons.
+
+Here are the routing details. If the spokes have distinct outside labels, join different inside ends of each pair via a fresh full-degree vertex of $D$, and coincident ends directly. Stop a singleton at its inside tip. For one missing edge the two distinct attached tips use two inside edges. For two missing edges at least one inside edge is needed to drop the remainder below nineteen. If no pair used one, extend a singleton to a full vertex. Without a singleton, every attached inside tip would have two spokes, impossible at two distinct tips. At most two intermediates are required, and at least three full vertices are available. The residual seven-vertex graph has minimum degree at least four except possibly at the common deficient tip, whose degree is at least two. It is connected and has at most eighteen edges, hence costs three. If an outside label repeats, the positive capacities at the inside tips are $(2,1,1)$ or $(1,1,1,1)$. Form the two or three nonempty outside neighbor sets, respecting these capacities, and designate a pair of labels. Modulo permutations preserving the missing edges and renaming outside labels, there are ten and nine possibilities, respectively. The verifier enumerates the orbits and checks a route for every designated pair, a route for each singleton and three further paths. Only the prescribed outside labels occur on a route; an old carrier can therefore be expanded without repeating an outside vertex.
+
+\begin{lemma}[Dense sides]\label{lem:dense}
+Let $uv$ be an edge of either minimum. Let $S\subseteq V(G)\setminus\{u,v\}$ have $s=2k+1\in\{3,5,7\}$ vertices, all exterior neighbors in $\{u,v\}$, and $W=V(G)\setminus(S\cup\{u,v\})\ne\varnothing$. Then
+\[
+             \binom{s}{2}-|E(G[S])|>k-1+3.
+\]
+\end{lemma}
+\begin{proof}
+The useful certificate is an arm, rather than a partition of the side alone. Take the edges within $S$ and from $S$ to the two terminals, optionally including $uv$. Partition them into at most $k$ ordinary paths and an arm $R$ from one terminal into $S$, possibly ending at the other terminal. Its interior avoids both terminals, and a through arm contains a vertex of $S$. Replace $S$ by one new vertex, a leaf for a one-ended arm or a degree-two marker for a through arm. A path touching both marker edges expands along $R$; two separate carriers receive the two parts of $R$ cut at an interior vertex. The lift costs at most $k$ for $2k$ removed vertices. Each new incidence replaces an original one. The smaller graph has order at least five, and its marker excludes a semi-clique. It is connected when $uv$ is retained, or when a through arm replaces it. An outside path between the terminals also suffices.
+
+Assume the displayed inequality fails. Enumerate atlas graphs on $S$ at this density, discard the subgraphs excluded by Lemma~\ref{lem:clusters}, and assign to each vertex a two-bit mask for its terminal neighbors. Keep the degree cap and identify attachments related by an automorphism of $G[S]$ or a terminal swap. When $G$ is 2-connected, its torso on $S\cup\{u,v\}$ is 2-connected: outside excursions after any one deletion can be dropped or replaced by $uv$. Each terminal has one to four neighbors in $S$ and there is an outside connection through $W$. The first two numerical columns give this enumeration.
+
+For general connected $G$ the torso is connected by the same excursion argument. A terminal has at most five neighbors in $S$ and at least one terminal has at most four, since $W$ has a root neighbor. Impose only these weaker conditions and insist on a through arm whenever $uv$ is spent. This gives the last two columns; each pair of columns is a separate enumeration.
+\[
+\begin{array}{r rr rr}
+ &\multicolumn{2}{c}{\text{2-connected torso test}}&
+   \multicolumn{2}{c}{\text{connected torso test}}\\
+s &\text{arm}&\text{direct}&\text{arm}&\text{direct}\\ \midrule
+3&22&2&53&3\\
+5&1833&0&2479&2\\
+7&6823&0&8570&0
+\end{array}
+\]
+In two of the direct cases $S$ is an independent or complete triple and sees both terminals at every vertex. Delete two members $a,b$. For the independent triple expand $uv$ to $uav$ and exchange its carrier with the remaining triangle $ubvu$. For the complete triple the retained vertex $w$ has spokes $uw,wv$. Expand them through $a,b$ respectively. The used local edges together with $uv$ form a Hamilton cycle of the five-clique. Its complement is a second Hamilton cycle. If the two spokes at $w$ belonged to one carrier, the carrier of $uv$ is distinct and meets the complement only at $u,v$. If they were on different carriers, the first misses $b$. In both cases one exchange costs one. The smaller graph remains connected and has order at least nine.
+
+In the three other direct cases a single vertex of $S$ is a leaf. The remaining vertices of $S$ and their only terminal form a pendant $K_3$, $K_5-e$ or $K_5$. Its attachment has two available ends in an optimal partition by the rooted certificates above. Absorb it against any outside path through the attachment at cost $(|K|-1)/2$, where $K$ is the pendant block. Deleting its interior leaves the other leaf present, so the smaller connected graph is nonexceptional. These cases exhaust the table.
+\end{proof}
+
+Consequently $J=G-\{u,v\}$ with at most three edges added has no exceptional component whenever it is simple and obeys the cap. Otherwise that component has order $2k+1\le7$, its original edges meet the forbidden density and $W$ is nonempty by the order bound. This applies even if $S$ was a union of components before the additions.
+
+\paragraph{What a lift buys.}
+Write $t$ for the number of odd-order components of $J$. For a cost-one lift at an odd strong minimum the component floors give
+$1+\sum_C\fl{|C|/2}=(n-t)/2\le\fl{n/2}$ once exceptions are excluded. At an even ceiling minimum let $D$ count components exceeding their floor and let $L$ sum the deficits below the floor on all others. Smaller-order induction bounds each excess by one, so a surviving cost-one lift requires
+\[
+                         D-L\ge t/2+1.                 \tag{1}
+\]
+In particular $t\ge2$ is even. If exceptions have been excluded, each genuine excess has odd order at least eleven. Two such components and the two roots already require 24 vertices.
+
+\section{Mixed tips and larger root sets}\label{sec:lifts}
+At positive codegree a common tip can play two quite different roles. One may keep its two spokes to connect the roots at the end, or place both incidences in the smaller graph and restore them by substitution. In the next test the order in which the two stars are restored is essential.
+
+\begin{proposition}[Successive stars]\label{prop:stars}
+Reserve a common tip $t$, assume $h_u>0$, and choose one of the following constructions. All displayed shortcuts must be nonedges. The ordered pair in each row bounds the leftover spokes at $u,v$. If both entries are at most one, $p(G)\le p(J)+1$.
+\begin{enumerate}
+\item $c=1$. Optionally pair two odd private tips at each root. With $b_x=2$ for a pair and zero otherwise, the bounds are
+\[
+ (s_u-b_u+\fl{h_u/2},\quad s_v-b_v+\fl{(h_v+1)/2}).
+\]
+\item $c=2$. The other common tip $z$ is odd. Add $za_u,za_v$ with $a_x$ odd and private to $x$. The bounds are
+$(s_u-1+\fl{h_u/2},\ s_v-1+\fl{(h_v+1)/2})$.
+\item $c=3$. The other common tips $z,w$ are odd and even, respectively. Add $zw$ through $u$ and $za_v$ through $v$ with $a_v$ odd and private. The bounds are
+$(s_u+\fl{h_u/2},\ s_v-1+\fl{(h_v+2)/2})$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Expand the markers and offer the $h_u$ spokes at $u$. The expansion tips have ends: $z$ has regained both incidences in the last two rows, and $w$ still lacks its $v$-spoke in the last row. The first star gives $u$ an end and leaves at most $\fl{h_u/2}$ offered spokes unused. At $v$ now offer the even private spokes and $vu$, prescribing $vu$; also offer $vw$ in the last row. The first transfer has consumed no required end there. The bound at $v$ counts unpaired odd spokes and at most half the offered spokes, rounded down. The remaining edges form $utv$ with at most one extra edge at either end. Even if the extra tip at $v$ is $w$, it is distinct from $t$ and the private tip at $u$.
+\end{proof}
+
+\paragraph{An independent triple.}
+If common tips $a,b,c$ are independent, add their triangle in $H$. One of its edges, say $ab$, lies on a carrier containing neither other edge: no simple path contains all three. Make the substitutions
+\[
+ ab\mapsto auvb,\qquad ac\mapsto avc,\qquad bc\mapsto buc .
+\]
+They cover $uv$ and six spokes at zero cost, using each fresh root at most once on any carrier. At codegree four the fourth tip supplies a connector with at most one private spoke at either end, of arbitrary parity. At codegree three at most two private spokes remain if they all belong to one root; at codegree five there are no private spokes and the last two tips form a square meeting a restored path. Thus each case costs at most one in total. At codegree three the one-sided hypothesis matters.
+
+\paragraph{Adjacent cubic vertices on a triangle.}
+Write $a,b$ for the cubics, $x$ for their common tip and $p,q$ for their remaining tips. Each of the following substitutions costs one from the indicated reduction. For $p\ne q$ with $pq$ absent add $pq$, replace it by $pabq$ and add $axb$. If $pq$ is present and $px,qx$ absent, add the latter two, expand them through $a,b$ and add $ab$. Otherwise, by symmetry $px$ exists. Delete $pq$, expand $px$ to $pabx$ and add $axpqb$. For $p=q$ with $xp$ present expand $xp$ to $xabp$ and add $bxpa$. If $xp$ is absent and both tips are odd, extend ends at $x,p$ in $H$ by $xa,pb$ and add $xbap$. Finally, if $x$ is even (interchange the tips as needed), add $xp$, making $x$ odd. If another path ends at $x$, expand the marker to $xabp$, extend that other path by $xb$ and add $pa$. Otherwise its carrier ends at $x$; replace its final $px$ by $paxb$ and add $pba$.
+
+For a 2-connected input each component of the root deletion attaches at both roots. When $p=q$, separate components at $x,p$ could only be singletons. For distinct $p,q$, adding $pq$ leaves at most a singleton at $x$, and adding $px,qx$ connects all tips. After deleting $pq$ the retained $px$ keeps $p,x$ together, and a separated $q$ can only be a singleton. Thus a nonsingleton remainder has order $n-2$ or $n-3$ and is nonexceptional in a minimum. A singleton costs zero; both target budgets then fit. The substitutions themselves require no connectivity hypothesis on the remainder.
+
+\subsection{Adjacent odd private tips}
+At codegree zero a missing shortcut between odd tips is often the last obstruction at a six. An existing edge between those tips can instead be removed, reversing the endpoint calculation. Prepare the mate $v$ by expanding one optional odd-pair shortcut and applying Fan to the $h_v$ even private spokes. Require
+\[
+ r_v=s_v-b_v+\fl{h_v/2}\le1,\qquad b_v\in\{0,2\}.
+\]
+When $h_v>0$ the preparation supplies an end at $v$.
+\begin{lemma}\label{lem:odd}
+Suppose $c=0$ and $v$ admits this preparation.
+\begin{enumerate}
+\item If the two odd private tips $a,b$ at $u$ are adjacent and $h_u\le3$, delete $ab$ from $H$ and make the chosen augmentation at $v$. This gives $p(G)\le p(J)+1$, including $(d(u),s_u,h_u)=(6,2,3)$.
+\item If $d(u)=5$ with odd private tips $a,b,c$, edges $ab,ac$, and one even private tip $z$, require an end at the prepared $v$. Delete $ac$ and make the augmentation at $v$. Again $p(G)\le p(J)+1$.
+\end{enumerate}
+Neither reduction has an exceptional component in a minimum.
+\end{lemma}
+\begin{proof}
+For the first construction $a,b$ have lost two incidences each and are odd. Assign $ub$ and the $h_u$ even-private spokes by endpoints. Reserve $bauv$, extended at $v$ to $r$ if a spoke remains. With one closed cycle, one of its ports is outside this connector; at most five contacts are possible and the exceptional five-cycle is excluded. With no cycles simply add the connector.
+
+With two closed cycles, call the one using $ub$ the cycle $C_b$, and the other $C_0$. If $a\notin C_b$, emit $(C_b-ub)+ua$ and reverse the arm to $uba$. Otherwise orient $C_b-ub$ from $b$ to $u$ through $a$. Write $z,z'$ for the successors of $b,a$. They are distinct and avoid $a,b,u,v$: $ab,au$ are reserved, neither tip sees $v$, and $ub$ was cut. Release $bz$ and keep $uabz$, or emit $(C_b-ub-az')+ua$ and keep $ubaz'$. The latter joins the two pieces separated at $az'$. Choose the new tip different from $r$. The connector now has at most six vertices. At least one of the two ports of $C_0$ is still outside it. At up to five contacts the usual exchange applies. At six, the connector consists of six contacts and $C_0$ has a vertex between consecutive contacts. The finite exchange proved in Section~\ref{sec:cycles} covers this case; its direct six-contact check comprises 170 certificates.
+
+For the second construction, expand the retained $ab$ to $aub$ before preparing $v$. Add $bacuv$ and its possible continuation to $r$. Only $uz$ is absent. Just before adding the path, $a,c$ had odd degree (each lacked two original edges), so have ends which the new path preserves. That path ends at $b$, and $v$ retains its prepared end. All current neighbors of $u$ have ends, and $z$ is odd while $uz$ is missing. Fan restores the last edge for free.
+
+For the exception check let $ij$ be the deleted old edge. If it does not cross the candidate component boundary, Lemma~\ref{lem:dense} applies. Otherwise its inside tip $i$ has odd degree $d_G(i)-2\le3$ in $J$. The only possible exception is $K_5-e$ with $i$ deficient. The optional shortcut has odd ends in $J$, hence cannot lie inside it: the only two odd vertices there are nonadjacent. Each attaching degree-four vertex of the real $K_5-e$ is an odd private tip. At $u$ at most one is available besides $i,j$; at $v$ at most one can attach, since the paired tips are outside and $r_v\le1$. Label $i=0$, the other deficient vertex $1$, and $u,v,j=5,6,7$. Vertex $0$ attaches to $u,j$. Vertex $1$ may see either root or neither. Of $2,3,4$ at most one attaches to either given root. These are 39 labeled assignments. Each admits at most two ordinary paths and a distinguished arm with terminals $u,v,j$. The outside is connected, since $uv$ is retained, $j$ sees $u$, and all exits meet these three vertices. Replacing the side by the arm marker costs two for four removed vertices and excludes a semi-clique. Thus a crossing exception itself reduces the original graph.
+\end{proof}
+
+\subsection{Several roots}
+The point of private exterior neighborhoods is that one star cannot consume an end promised to another. The clique and cycle rules below use this fact but spend their internal edges differently.
+\begin{proposition}
+For four roots inducing $K_4$, suppose each exterior tip sees only one root. At each root require either all exterior tips even, or precisely two nonadjacent exterior tips. Delete the roots, inserting the pair shortcut at each root choosing the second option. Then $p(G)\le p(J)+2$.
+\end{proposition}
+\begin{proof}
+Expand the markers. Assign the remaining exterior spokes by ends at the even tips, odd in $J$. Each of these roots is fresh and has at most three spokes, hence closes at most one cycle. The Hamilton paths $1234,3142$ partition the clique. Allocate at most two cycles to either path; every cycle meets both paths. The short-path exchange finishes.
+\end{proof}
+
+For a triangle of roots assume private exterior neighborhoods, two nonadjacent odd exterior tips at each, and root degrees four to six, at least one at most five. Insert the three pair shortcuts. Writing $h_x=d(x)-4$, if all $h_x=0$, the remaining triangle meets a carrier and the path--cycle exchange costs one. Otherwise choose distinct $w,u$ with $h_w\le1$ and $h_u\ge1$. After expansion restore all offered spokes at $w$ and at least half at $u$. At the third root $v$ offer the $h_v$ even tips and $vu$, prescribing the latter. There remains $uwv$ with at most one exterior edge at each end. This costs one for three roots.
+
+For an induced $C_{2k}$, $k\ge2$, impose the same private odd-pair condition, now with each root of degree five or six. Expand each pair shortcut. Divide the cycle into alternating matchings $L,T$ and color its vertices alternately black and white. At each black root offer its one or two even exterior tips: it gains an end and leaves at most one spoke. At each white root offer its even tips and its $T$-edge, requiring the latter. Distinct white roots spend distinct black ends. At most one exterior spoke remains per root. The edges of $L$, extended by these spokes, are $k$ simple paths. Thus $p(G)\le p(J)+k$. For $2k$ deleted vertices and cost $k$, the component floors plus exceptional allowances give $(n-t)/2+e$, with $e$ exceptional components. Component ceilings give $(n+t)/2-i$ with $i$ isolates. The dense-side exclusion is for two adjacent roots; these larger reductions retain their component-budget hypotheses.
+
+\section{Locating a triangle}\label{sec:triangles}
+For a triangle-free graph, the private tips at a root are independent and the codegree of every edge is zero. Thus a failure of Lemma~\ref{lem:zero} gives numerical information about $F$. With triangles, adjacency among odd tips destroys precisely the shortcut that would otherwise yield the same information.
+
+\paragraph{A triangle at the least order.}
+Suppose a triangle-free graph realizes the least order for the chosen target. Among triangle-free examples at that order minimize the size. In Lemma~\ref{lem:zero} an end of degree at most four always qualifies, a five qualifies for $s_x\le3$, and a six for $s_x\le2$. We show that some edge qualifies at both ends. Otherwise, consider an even vertex $x$ with an odd neighbor $y$. The latter has another even neighbor, since precisely one is impossible. Thus $s_y\le3$ and $y$ qualifies. Failure at $x$ forces degree six and at least three other odd neighbors, hence $d_F(x)\le2$. It follows that each vertex of $D=\{x:d_F(x)\ge3\}$ has only even neighbors. Two members of $D$ cannot be adjacent, by the zero-codegree test. Every neighbor in $F$ of a vertex in $D$ therefore has $F$-degree at most two.
+
+The graph $F-D$ is triangle-free of maximum degree two and so is an $\alpha$-graph by \cite[Proposition 2.6]{Fan}. Insert the vertices of $D$ one by one. Each is attached to an independent set whose members currently have degree at most one: each is still missing the edge to the new vertex. This is Fan's $\alpha$-operation (the extra conditions apply only at attachment vertices of current degree at least two). His main theorem gives the floor, a contradiction. Hence the qualifying edge exists. At a strong minimum the lift at that edge contradicts the component floors by Lemma~\ref{lem:dense}. At a ceiling minimum (1) gives $n\ge24$. This proves Theorem~\ref{th:ceiling} and the triangle assertion without an edge tie-break in Theorem~\ref{th:main}: a triangle-free example of the least order would have yielded the triangle-free edge-minimum just excluded.
+
+\paragraph{Even vertices with three even neighbors.}
+Now minimize edges among \emph{all} strong failures at the least order. Let $x\in\even$ have $d_F(x)=3$. If $y$ is odd and adjacent to $x$, then either $xy$ lies on a triangle or $d_G(x)=6$ and its other two odd neighbors are adjacent. Indeed, if neither holds, the codegree is zero. At $x$ there are three even private tips. At a four they are all its private tips; at a six use a shortcut on the other two odd tips. The star at $x$ can supply two ends and leave at most one private spoke. At $y$ we have $s_y\le3$ by the one-even-neighbor exclusion. For $s_y\le1$, Lemma~\ref{lem:zero} applies; if $s_y\ge2$ and there is a nonadjacent odd pair, its shortcut passes the same test. For two adjacent odd tips apply Lemma~\ref{lem:odd}(1) with $x$ prepared. For a clique of three odd tips, $y$ is a five and its fourth private tip is even; Lemma~\ref{lem:odd}(2) applies. Each lift contradicts minimality, including when the roots separate. Since $x$ has an odd neighbor, it lies on a triangle.
+
+For the restriction on the even neighbors use Fan's odd-star lemma \cite[Lemma 4.1]{Fan}. In the form needed here, delete an odd set of edges from an even center to even neighbors. If all but at most one of those neighbors have $F$-degree at most three, the edges can be restored at unchanged count provided the center and all its original neighbors have ends after deletion. Delete all three even spokes of $x$. The graph stays connected: $G-x$ is connected and $x$ retains an odd neighbor. The center and all its original neighbors are now odd. The deletion has fewer edges and is nonexceptional at this order. Thus at least two neighbors of $x$ have $F$-degree at least four. The same argument at $d_F(x)=5$ applies when all but at most one neighbor in $F$ have degree at most three.
+
+\paragraph{Even stars off triangles.}
+Suppose $x$ lies on no triangle, $s=d_F(x)\ge4$, and every $F$-neighbor of $x$ has $F$-degree at most three. Odd $s$ was just excluded. For even $s$, suppose one neighbor $z$ has $F$-degree two and let $y$ be its other even neighbor. Since $xy$ is absent, we can delete $zy$ and the $s-1$ even spokes at $x$ other than $xz$, leaving $H$. In $G-x$ only one edge was deleted. If $H$ is disconnected it has precisely two components, containing $x,z$ and $y$ respectively. The former contains $xz$ and its vertex $x$ is on no triangle, so it is nonexceptional. The latter has original boundary contained in $\{x,z\}$ and is nonexceptional by Lemma~\ref{lem:dense} and the order bound. Thus $H$ has a floor decomposition by componentwise induction, or by edge minimality if connected.
+
+In $H$ the vertices $x,y,z$ and the other even neighbors of $x$ are odd. Restore $zy$ towards $z$: all its current neighbors are odd, so $z$ acquires a second end. Apply the odd-star lemma to the $s-1$ spokes, in the graph with $zy$ restored. All neighbors of $x$ still have ends: $z$ gained an end, and $y$, the only vertex which lost one, is not adjacent to $x$. This contradiction excludes the proposed star.
+
+Suppose now that no triangle meets any vertex of $F$-degree at least three. There is no vertex of $F$-degree three by the first paragraph about $x$. Two high vertices of $F$-degree at least four cannot be adjacent: their edge has codegree zero, and either end has at most one odd tip or two nonadjacent odd tips and three even tips. Lemma~\ref{lem:zero} applies. Thus all $F$-neighbors of every high vertex have $F$-degree two, by the tie-break. The odd- and even-star arguments exclude every high vertex. The resulting $\Delta(F)\le2$ gives the floor by \cite{BS} and the SET order bound. This proves the existence part of Theorem~\ref{th:main}.
+
+If every high vertex avoids triangles, take $x$ of $F$-degree three on a triangle. It cannot be a four: the edge to a high neighbor has codegree zero, its four end has only one odd tip, and the high end passes the same test as above. Hence $x$ is a six. If its three odd neighbors are independent, each must share an even neighbor with $x$, by the edge test at $xy$. None can see either of its two high neighbors. All three see the same third even neighbor $w$. The edge $xw$ has exactly those three common tips; an additional even contact would put a high neighbor on a triangle. If $w$ were a four, the independent-triple substitution with all private spokes on one side would exclude it. Thus $w$ is a six. Alternatively two odd neighbors are adjacent, giving a triangle with just one even vertex. This proves the stated dichotomy.
+
+\section{Matching cuts and cycles in the original graph}\label{sec:cycles}
+Lov\'asz partitions any graph into at most $\fl{n/2}$ paths and cycles \cite{Lovasz}. Minimize the number of cycles within that budget. A surviving short cycle is an obstruction only if all pieces meeting it resist exchange. A second restriction, coming from its cut in the original graph, excludes cycles which pass the two-piece test.
+
+\begin{lemma}\label{lem:match}
+Suppose connected induced sides $A,B$ are joined by a nonempty matching, all its ends in $A$ are even in $G$, and $a=|A|\ge2$. There is a connected $B^+$ of order $b+1$, $b=|B|$, obeying the cap, with
+\[
+                    p(G)\le p(A)-1+p(B^+).
+\]
+Such a cut is impossible in either minimum.
+\end{lemma}
+\begin{proof}
+Every cut end in $A$ is odd there. Assign its cut edge to a path ending there and extend the paths. Even a doubly extended path is simple because the new ends in $B$ differ. Choose one extended path $Q$. Represent it in $B$ by a new leaf if it has one end there, and by a two-edge marker between its ends otherwise. Subdivision restores $Q$ even when two paths split the marker. Every remaining extended path is already available, proving the inequality.
+
+At even ceiling order the allowance is $\cl{a/2}-1+\cl{(b+1)/2}=n/2$. At odd strong order with $a$ even, both $A,B^+$ have even order and their floors suffice. If $a$ is odd and $b\ge4$ even, the marker excludes every exception on $b+1$ vertices. Even charging the ceiling in $A$ gives $(a+1)/2-1+b/2=(n-1)/2$. For $b=2$, each cut end in $B$ has degree two in $G$, so reverse the sides. Both auxiliary inputs are smaller because $a\ge2$.
+\end{proof}
+
+\begin{lemma}[Finite contact exchange]\label{lem:gap}
+Suppose a cycle and another edge-disjoint piece have $j\in\{5,6,7\}$ common vertices. A gap is the arc between consecutive common vertices that contains a private vertex, excluding the two tails of a path. A path partner gives a two-path partition if either piece has a gap. For two cycles it suffices that both have a gap or that one has two gaps.
+\end{lemma}
+\begin{proof}
+Label the contacts in cyclic order on the first cycle. By rotation choose $0$ as the first contact on the partner and permute the others. Trim any path tails. For each unordered pair consecutive in both orders, mark one of its two copies for subdivision: in a simple graph at least one is subdivided. Choose only the additional marks needed for the indicated gap requirements. Insert one private vertex per mark. Every input arises from one of these simple graphs by edge subdivisions and restoring tails. In a two-path partition of a trimmed graph its two degree-three ends each supply an endpoint for its own tail. The tails are disjoint from each other and from the trimmed union.
+\[
+\begin{array}{r r r r r}
+ &\multicolumn{2}{c}{\text{path partner}}&\multicolumn{2}{c}{\text{cycle partner}}\\
+j&\text{gap on cycle}&\text{gap on path}&\text{one each}&\text{two on partner}\\\midrule
+5&218&194&410&582\\
+6&1246&1126&2236&3742\\
+7&8362&7642&15554&28198
+\end{array}
+\]
+The entries count generated cases, allowing symmetry across orders. For each the verifier constructs two paths and independently checks their full edge multiset. For Lemma~\ref{lem:odd}, the trimmed path itself has six vertices: all coincident pairs must be subdivided on the cycle. If none coincide, mark any one cycle edge. This gives the smaller 170-case check.
+\end{proof}
+
+\begin{proposition}
+In a minimum for either target, every residual cycle in a Lov\'asz partition minimizing the number of cycles at the floor budget has length at least eight.
+\end{proposition}
+\begin{proof}
+Choose a shortest residual cycle $C$ of length $\ell\le7$. It has a meeting piece by connectedness and the order bound. At up to four contacts the path--cycle and two-cycle exchanges apply. For $5\le\ell\le7$ a meeting path must traverse all of $C$'s vertices consecutively, or Lemma~\ref{lem:gap} gives an exchange. A meeting cycle missing a vertex of $C$ also has a private vertex by shortestness; if it contains all of $V(C)$ it can have at most one gap. Hence each partner uses at least $\ell-1$ chords. Two partners would need more than the $\ell(\ell-3)/2$ available chords at lengths five and six, or give at least nineteen edges on seven vertices. Lemma~\ref{lem:clusters} excludes the latter.
+
+The unique partner leaves the vertex set of $C$ by at most two edges. Every inside vertex at such an edge has degree four, with two cycle edges and two partner edges. One crossing edge is a matching cut with connected sides. For two distinct outside ends, if the outside is connected use Lemma~\ref{lem:match}; otherwise either crossing edge is a bridge with an even end. In both cases the inside ends are distinct, since the traversal has distinct first and last contacts. Finally, if the outside ends coincide at $y$, the partner is a cycle returning through $y$; a simple path cannot repeat $y$. The local graph is $C$, a Hamilton path of chords and its two edges to $y$. For $\ell=5,6,7$ respectively there are $2,10,66$ chord orders starting at contact zero. For each, the verifier finds an arm from $y$ into $C$ and at most $\fl{(\ell-1)/2}$ further paths. Replace $C$ by a leaf at $y$; the outside is connected and the marker graph has order $n-\ell+1\ge5$. The floor or ceiling budget plus the cost of the further paths fits in the original budget. This excludes the last case without assuming an outside pair of distinct terminals.
+\end{proof}
+
+\section{Constructions and boundaries of the reductions}\label{sec:examples}
+\subsection{Two bipartite constructions}
+Consider bipartition classes $X_0\cup Y_0$ and $X_1\cup Y_1$, with $X$ the sixes and $Y$ the fives. Suppose each six sees four sixes and two fives, and each five sees two sixes and three fives. The four parts have a common size $t$ by counting edges between each pair. The four regular bipartite pieces have degrees $4,3,2,2$. This makes it possible to prescribe a sequence of matchings before knowing how the individual vertices are wired.
+
+\begin{proposition}
+Every graph with this bipartite profile admits a partition into $2t$ paths. For the cyclic wiring below and every $t\ge6$, the path number is exactly $t$.
+\end{proposition}
+\begin{proof}
+By Hall's theorem factor $X_0X_1$ into matchings $A_0,\ldots,A_3$, $Y_0Y_1$ into $B_0,B_1,B_2$, $X_0Y_1$ into $C_0,C_1$, and $X_1Y_0$ into $D_0,D_1$. From each $X_0$-vertex follow each of the two rows
+\[
+ \begin{array}{ll}
+ A_0,A_1,A_2,D_0,B_0,B_1,B_2& X_0X_1X_0X_1Y_0Y_1Y_0Y_1,\\
+ C_0,C_1,A_3,D_1&X_0Y_1X_0X_1Y_0 .
+ \end{array}
+\]
+Repeated classes are two steps apart, where a return would repeat the same edge in two distinct matchings. Each prefix maps the starting class bijectively onto its current class. Thus each matching edge appears exactly once. Any perfect matching of $G[X]$ can be chosen as $A_0$; trimming the first edge of every long path then gives an optimal $2t$-path partition of the all-odd remainder.
+
+For the cyclic graph $G_{4t}$ denote the four classes by $L,R,U,W$, in the order $X_0,X_1,Y_0,Y_1$, with indices modulo $t$. Join $L_i$ to $R_{i+j}$ for $0\le j\le3$, and $U_i$ to $W_{i+j}$ for $0\le j\le2$. Between $L,W$ and $U,R$ use offsets zero and one. Translate the word
+\[
+ U_0\,W_0\,U_{-1}\,R_{-1}\,L_{-1}\,R_0\,
+ L_{-3}\,W_{-3}\,L_{-4}\,R_{-2}\,U_{-3}\,W_{-1}.
+\]
+Each letter has distinct subscripts within the word for $t\ge6$. The eleven steps use each ordered class pair and allowable offset once, with edges read in either direction. Their translates partition the edges. The $2t$ odd vertices force $t$ paths.
+\end{proof}
+
+\paragraph{Partial matching restoration.}
+Let $H$ be a simple 5-regular graph with a perfect matching and $M$ any matching of nonedges such that $G=H+M$ is triangle-free. Then $p(G)\le |V(H)|/2$. In particular this covers a bipartite graph of degrees five and six when the sixes have a perfect matching among themselves: deleting it leaves a 5-regular bipartite graph.
+
+Use a decomposition of $H$ into five-edge paths \cite[Theorem 3]{BJ}. Every vertex ends exactly one path. The edges of $M$ link these paths in an auxiliary multigraph of maximum degree two. To apply the local results of \cite{BJ} to an open chain, take two copies of $G$ and join corresponding unmatched vertices. The resulting 6-regular triangle-free graph has a perfect matching comprising the vertical edges and two copies of $M$, disjoint from one in the two copies of $H$. The completed chains meet the hypotheses of the alternating-trail results of Botler and Jim\'enez. Their Lemma 2.7 partitions a closed chain of $r\ge2$ paths into $r$ paths. For an open chain, cut at each link which can extend at least one incident path without visiting a vertex twice. Assign it to one such path. A single path can accept two assigned links because the matching has distinct ends. Each maximal remaining run of trapped links and its assigned boundary edges is a nice extension in their Definition 2.9. Their Claim 2.11 partitions it into as many paths as there were base paths. At either free end the vertical link is omitted; the claim allows an absent outer edge. This uses the local decomposition on the original run, so no path needs to be restricted from a decomposition of the doubled graph.
+
+Only a loop in the auxiliary graph yields a cycle, of length six. Each such cycle has a meeting piece by minimum degree five. For a path partner, up to five contacts give the ordinary exchange (the exception contains a triangle), and six contacts with a gap give Lemma~\ref{lem:gap}. Six consecutive contacts without a gap would require five chords, whereas only the three diameters are possible. Two meeting six-cycles with five contacts each have a private gap, and two on the same six vertices cannot be edge-disjoint by the same chord count. The exchanges eliminate all cycles.
+
+\paragraph{A block construction.}
+For a different use of parity, replace every left vertex $s$ of $K_{5,6}$ by two independent clones and every right vertex $t$ by four. For each base edge $st$ introduce $w_{st}$ adjacent to all six clones of its ends. This bipartite $G_{64}$ has 180 edges, forty sixes and twenty-four fives. Its even subgraph consists of five $K_{2,6}$ blocks. It fails the subcubic-block hypothesis but admits Fan insertions: start with the middle vertices and insert the left clones, whose attachment vertices have current degree at most one. The full graph has vertex connectivity five by the verifier; in particular it is 3-connected.
+
+There is a 28-path partition independent of that theorem. Each left block $K_{2,6}$, with small part $0,1$, has paths $20314,40516,60712$. Each right block $K_{4,5}$, with small part $0,1,2,3$, has paths $0415263,16073824,27180534$. In either template one can prescribe a middle vertex as an end by relabeling. Along a five-edge matching of $K_{5,6}$, join one pair of paths at each prescribed $w_{st}$. The two participating blocks have just that one vertex in common, so the joins save five from $3(5+6)$.
+
+\subsection{Limits of bare deletion and endpoint tests}
+A reduction at positive codegree needs more than the two deleted vertices. Start with a path on $0,\ldots,j-1$ and add adjacent roots with the indicated neighborhoods on the path.
+\[
+\begin{array}{cccccc}
+c&j&N(u)\setminus\{v\}&N(v)\setminus\{u\}&(s_u,h_u)&(s_v,h_v)\\\midrule
+1&9&4,5,6,7,8&0,1,2,3,8&(4,0)&(3,1)\\
+2&10&0,1,3,7,8&0,4,6,8,9&(3,0)&(2,1)\\
+3&7&1,2,4,5,6&0,1,3,4,5&(1,1)&(1,1)\\
+4&7&0,3,4,5,6&0,2,3,5,6&(1,0)&(1,0)
+\end{array}
+\]
+These graphs are 2-connected: each end of the old path attaches to a root, and every surviving interval after an old vertex deletion reaches an end. Deleting both roots leaves one path, whereas a six requires at least three. Likewise, adding the edge $ab$ between the two high-degree vertices of $K_{2,4}$ raises its path number from two to three. On the other side labeled $0,1,2,3$, the paths $0a1b2$ and $0b3a2$ cover the base, and the added edge creates degree five. At codegree zero, $K_{5,5}$ needs five paths by endpoint parity and the all-odd theorem. Deleting the ends of an edge leaves $K_{4,4}$ with paths $504,41526370,06172435$ on parts $0123,4567$. Thus four odd private tips at both roots can defeat a one-path lift.
+
+\paragraph{A repair involving four old paths.}
+On eight left vertices let the base be $K_{2,3,3}$ with consecutive parts. On eight right vertices take $K_8$ minus the squares $01230,45674$. Use the left paths $20351647,31450726,40637125$ and the right paths $027163,1346,375142,406253,705$. Add the left edge $23$ and the two independent cross edges $4_L0_R,5_L1_R$. This is a matching on sixes in the parent. At the first insertion of $23$, $r$ selected left paths and that edge require at least $r+1$ paths by the $7r+1$ edge count. Any three right paths need three: for index triples $014,124,134$ there are six odd vertices, and each other triple has a vertex of degree at least five. Pairs cannot be compressed either, since adding any third would compress a triple. Thus no selection of at most three paths from this particular eight-path partition pays for $23$. Replace the first four right paths by $0271634,26041573,135246$ and spend the freed path on $23$. This is a restriction on a specified partition and first insertion.
+
+\paragraph{Overlapping five-cliques.}
+Figure~\ref{fig:blowup} shows a blow-up of a five-cycle. Its consecutive parts are the cliques $\{0,1,2\}$, $\{3,4\}$, $\{5,6\}$, $\{7,8\}$ and $\{9,10\}$. Join consecutive parts completely. The even subgraph consists of two five-cliques meeting in $012$. Its degrees are $6,6,6,4,4,4,4$, all in a single block. The parent has 31 edges, connectivity four, and at most seventeen edges on seven vertices. Every odd vertex has two even neighbors. Every edge has codegree at least two and has no independent triple in its common neighborhood. For an edge between consecutive cliques the private tips on each side form a clique of one parity; within a clique there are no private tips. Inspection of the three ordered star tests gives no eligible orientation. There is no cubic root. For a multi-root clique or an induced cycle as above, privacy also fails: if a root clique part is not exhausted, its unused twin sees the root and a neighboring root. If all occupied parts are exhausted, the roots are the triple $012$ or two consecutive doubletons. In each case a vertex of an adjoining part sees at least two roots. An induced cycle of length at least four has at most one representative per part (adjacent twins would create a chord), again violating privacy. Consequently none of these local rules applies. Its $F$ contains triangles, which obstruct Fan's $\alpha$ construction with independent attachment sets, and it has a block of degree greater than three. Nevertheless five paths suffice:
+\[
+\begin{gathered}
+ (3,5),\quad(0,3),\quad(0,1,2,3,4,5,6,7,9,10,8),\\
+ (6,3,1,4,0,10,2,9,8,7,5),\quad(5,8,6,4,2,0,9,1,10,7).
+\end{gathered}
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.92cm,y=0.92cm,
+  part/.style={draw,rounded corners=3pt,inner sep=4pt,fill=white,font=\small},
+  evenpart/.style={part, fill=black!10,very thick},
+  vertex/.style={circle,draw,fill=white,inner sep=0pt,minimum size=4.6mm,font=\scriptsize}]
+\begin{scope}
+\node[evenpart] (a) at (0,1.35) {$0,1,2$};
+\node[evenpart] (b) at (1.65,.35) {$3,4$};
+\node[part] (c) at (1.03,-1.1) {$5,6$};
+\node[part] (d) at (-1.03,-1.1) {$7,8$};
+\node[evenpart] (e) at (-1.65,.35) {$9,10$};
+\draw (a)--(b)--(c)--(d)--(e)--(a);
+\node at (0,-1.8) {\small Clique parts of $G$};
+\end{scope}
+\begin{scope}[xshift=6.55cm]
+\coordinate (p0) at (0,1.25);
+\coordinate (p1) at (-0.5,-.82);
+\coordinate (p2) at (.5,-.82);
+\coordinate (p3) at (-2,.57);
+\coordinate (p4) at (-1.8,-.9);
+\coordinate (p9) at (2,.57);
+\coordinate (p10) at (1.8,-.9);
+\foreach \i in {3,4,9,10} {\foreach \j in {0,1,2} {\draw[black!65] (p\i)--(p\j);}}
+\draw (p3)--(p4) (p9)--(p10);
+\draw[very thick] (p0)--(p1)--(p2)--cycle;
+\foreach \i in {0,1,2,3,4,9,10} {\node[vertex] at (p\i) {\i};}
+\node at (0,-1.8) {\small The even subgraph $F$};
+\end{scope}
+\end{tikzpicture}
+\caption{On the left a line denotes the complete join of two clique parts. The shaded parts induce the graph on the right. Its bold triangle belongs to both five-cliques.}
+\label{fig:blowup}
+\end{figure}
+
+Overlapping dense blocks thus persist even after the common-neighbor and separation tests. Handling them in general would require a further argument for the strong problem. The component excess in (1) is an additional issue for the ceiling.
+
+\section{Finite verification}\label{sec:finite}
+The accompanying Python source rebuilds the finite graphs and checks certificates using only NetworkX and integer arithmetic. Represent each neighborhood by a bit mask. To cover a residual graph with at most $k$ paths, reject a degree above $2k$, more than $2k$ odd vertices, or more than $k(m-1)$ edges on $m$ active vertices. In any solution an odd vertex ends a path. Start there, or try every active start if all degrees are even. Grow a simple path, trying all stops and unused neighbors, and recurse after its deletion. A vertex of degree at least $2k-1$ must occur in the first path, and when there are $2k$ odd vertices both ends must be odd. These are necessary prunings. An independent check consumes every input edge once along the returned vertex sequences. For an arm search the first path additionally starts at a terminal and stops on encountering another one; a terminal-to-terminal arm must contain a side vertex.
+
+For the atlas comparisons a second exhaustive solver also handles an all-even residual graph by fixing its first edge and growing the containing path at both ends. Graphs are compared at their actual path numbers. The ordered tests for successive stars, by increasing codegree, number $1588,14,14$; the independent-triple tests number $164,238,152$. For the adjacent-pair and three-odd-tip rules the counts are 173 and 7; the cubic and four-root tests have 406 and 3 choices. These tests check inequalities on small graphs. They supplement the proofs of the general substitutions. The dense-side, contact and order-nine enumerations, in contrast, supply the finite cases used in the proofs themselves.
+
+The package includes the complete timing and count report. It also verifies the four order-nine regular complements, four order-nine even extensions of near-cliques, the 25 labeled order-eight near-clique extensions, the nineteen repeated-boundary routings, explicit cyclic partitions for $6\le t\le15$, and all 92 selections of up to three old paths in the sixteen-vertex repair. The small examples distinguish a failure of a local operation from a failure of either conjectured bound.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\bibitem{BBB} A. Blanch\'e, M. Bonamy and N. Bonichon, Gallai's path decomposition in planar graphs, \href{https://arxiv.org/abs/2110.08870v2}{arXiv:2110.08870v2} (2022).
+\bibitem{BP} M. Bonamy and T. J. Perrett, Gallai's path decomposition conjecture for graphs of small maximum degree, \emph{Discrete Math.} \textbf{342} (2019), 1293--1299.
+\bibitem{BCS} F. Botler, R. Cano and M. Sambinelli, On computing the path number of a graph, \emph{Electron. Notes Theor. Comput. Sci.} \textbf{346} (2019), 185--197.
+\bibitem{BJ} F. Botler and A. Jim\'enez, On path decompositions of $2k$-regular graphs, \emph{Discrete Math.} \textbf{340} (2017), 1405--1411. For the numbered local statements see \href{https://arxiv.org/abs/1510.02526}{arXiv:1510.02526}.
+\bibitem{BS} F. Botler and M. Sambinelli, Towards Gallai's path decomposition conjecture, \emph{J. Graph Theory} \textbf{97} (2021), 161--184.
+\bibitem{CFL} Y. Chu, G. Fan and Q. Liu, On Gallai's conjecture for graphs with maximum degree 6, \emph{Discrete Math.} \textbf{344} (2021), 112212.
+\bibitem{CW} Y. Chu and Y. Wang, Path decompositions of Eulerian graphs, \emph{Discrete Math.} \textbf{349} (2026), 114830. Lemma numbering follows \href{https://arxiv.org/abs/2510.12806}{arXiv:2510.12806}.
+\bibitem{Fan} G. Fan, Path decompositions and Gallai's conjecture, \emph{J. Combin. Theory Ser. B} \textbf{93} (2005), 117--125.
+\bibitem{Lovasz} L. Lov\'asz, On covering of graphs, in \emph{Theory of Graphs} (Tihany, 1966), Academic Press, New York, 1968, 231--236.
+\bibitem{Atlas} R. C. Read and R. J. Wilson, \emph{An Atlas of Graphs}, Oxford University Press, Oxford, 1998.
+\bibitem{Z3} J. Zhang, Q. Liu and Y. Hong, Gallai's conjecture for 3-degenerated graphs, \emph{Discrete Math.} \textbf{347} (2024), 114057.
+\bibitem{Z5} J. Zhang, Q. Liu and Y. Hong, Gallai's path decomposition conjecture for $K_5$-minor-free graphs, \href{https://arxiv.org/abs/2611.21673}{arXiv:2611.21673} (2026).
+\end{thebibliography}
+\end{document}

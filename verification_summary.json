@@ -1,0 +1,139 @@
+{
+  "checks": {
+    "atlas_lifts": {
+      "counts": {
+        "adjacent_pair": 173,
+        "cubic_triangle": 406,
+        "k4_four_root": 3,
+        "one_common": 1588,
+        "three_common_fan": 14,
+        "three_odd": 7,
+        "triangle_marker_3": 164,
+        "triangle_marker_4": 238,
+        "triangle_marker_5": 152,
+        "two_common": 14
+      },
+      "seconds": 0.295
+    },
+    "cluster_certificates": {
+      "counts": {
+        "boundary_routes": 19,
+        "near_seven_nine": 4,
+        "regular_nine": 4,
+        "reserved_ends": 3
+      },
+      "seconds": 0.004
+    },
+    "contact_kernels": {
+      "counts": {
+        "5": [
+          218,
+          194,
+          410,
+          582
+        ],
+        "6": [
+          1246,
+          1126,
+          2236,
+          3742
+        ],
+        "7": [
+          8362,
+          7642,
+          15554,
+          28198
+        ]
+      },
+      "seconds": 2.064
+    },
+    "dense_sides": {
+      "counts": {
+        "five": 1833,
+        "seven": 6823,
+        "three_analytic": 2,
+        "three_certified": 22
+      },
+      "seconds": 2.112
+    },
+    "exchanges": {
+      "counts": {
+        "crossing_edge": 39,
+        "six_contacts": 170
+      },
+      "seconds": 0.009
+    },
+    "families": {
+      "counts": {
+        "block_graph_connectivity": 5,
+        "block_graph_paths": 28,
+        "cyclic_orders": 10,
+        "repair_negative_selections": 92,
+        "repair_positive": 1
+      },
+      "seconds": 0.033
+    },
+    "general_dense_sides": {
+      "counts": {
+        "3_analytic": 3,
+        "3_certified": 53,
+        "5_analytic": 2,
+        "5_certified": 2479,
+        "7_certified": 8570
+      },
+      "seconds": 2.441
+    },
+    "local_examples": {
+      "counts": {
+        "bare_deletions": 4,
+        "bipartite_controls": 3,
+        "blowup_connectivity": 4,
+        "blowup_paths": 5,
+        "degree_six_fixtures": 4,
+        "seven_vertex_patterns": 4,
+        "tripartite_control": 1
+      },
+      "seconds": 0.011
+    },
+    "order_nine": {
+      "counts": {
+        "cap": 149455,
+        "connected": 145683,
+        "raw": 241164
+      },
+      "seconds": 48.559
+    },
+    "set_counts": {
+      "counts": {
+        "classes": 56,
+        "degree_cap_classes": 38,
+        "degree_cap_labelings": 730,
+        "labelings": 1024
+      },
+      "seconds": 0.016
+    },
+    "single_outside_terminal": {
+      "counts": {
+        "5": 2,
+        "6": 10,
+        "7": 66
+      },
+      "seconds": 0.005
+    },
+    "small_orders": {
+      "counts": {
+        "connected": 996,
+        "exceptional_gluings": 6,
+        "exceptions": 7,
+        "near_seven_extensions": 25,
+        "rooted_absorbers": 5
+      },
+      "seconds": 0.265
+    }
+  },
+  "elapsed_seconds": 55.813,
+  "networkx": "3.6.1",
+  "omp_num_threads": "1",
+  "python": "3.13.5",
+  "status": "PASS"
+}
